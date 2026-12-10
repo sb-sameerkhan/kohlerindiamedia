@@ -6,7 +6,7 @@ Source for the Kohler India media dashboards (Social Beat).
 | Dashboard | URL | Source in this repo |
 |---|---|---|
 | D2C Tracker | https://kohler-d2c-tracker.sbprism.com/ | `kohler-d2c-tracker/site/index.html` (latest working copy); `live-snapshots/d2c.html` is the deployed page |
-| LeadGen Tracker | https://kohler-leadgen-tracker.sbprism.com/ | `live-snapshots/leadgen.html` (the deployed page; the older `netlify-deploy-leadgen/index.html` is a June version) |
+| LeadGen Tracker | https://kohler-leadgen-tracker.sbprism.com/ | `leadgen/index.html` (deployed from `main`; `live-snapshots/leadgen.html` is kept identical; region mapper: `mapper/Mapper_Tarun.xlsx`, see `CLAUDE.md`) - was `live-snapshots/leadgen.html` (the deployed page; the older `netlify-deploy-leadgen/index.html` is a June version) |
 | Branding Tracker | https://kohler-branding-tracker.sbprism.com/ | `live-snapshots/branding.html` (deployed); `Kohler_Branding_Tracker.html` is an older Aug copy |
 
 `live-snapshots/` was downloaded from the live sites on 18 Nov 2026. Treat it as the baseline to edit from.
