@@ -11,6 +11,7 @@
 - When the mapper changes the class of a form that already has QL, the precomputed tables must be shifted too: `QL_BY_DAY` (per day: region, audience, category, ra) and the `QL_BY_MONTH` entry for Nov. Nov-Dec can be rebuilt from `QL_BY_FORM_DAY` (QL per form per day) and must reproduce the stored tables exactly. Earlier months cannot be re-split (no per-form data in the page).
 
 ## How the LeadGen dashboard gets its numbers
+- **Standing rule (Tarun, 10 Dec 2026): whenever asked to update the dashboard with a new Digital Campaign Report, also refresh the Meta numbers in the same change** (December in both `META_ROWS` and `ADS_ROWS` from one fresh pull, plus `META_LAST`), then deploy both together. Do not wait to be asked for "Meta" separately. Say in the reply that the current day is a part day and that Refresh tops it up.
 - Live site: kohler-leadgen-tracker.sbprism.com, a Netlify site that builds from `main` (base dir `leadgen/`). Merging to `main` deploys. Do not upload files by hand: the Refresh button needs the `sb-meta` function, and the live page had drifted from the repo once because of manual uploads.
 - `leadgen/` is published as-is. Never put files with data you would not publish inside it (`mapper/` sits outside it for that reason).
 - Meta and QL data are embedded snapshots rebuilt by hand; the Refresh button overlays live Meta data. After a rebuild always compare before/after in a headless browser.
