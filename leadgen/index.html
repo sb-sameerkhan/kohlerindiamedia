@@ -31169,6 +31169,8 @@ const PERF_COLS=["Amount Spent","Impressions","Link Clicks","CTR","CVR","CPC","C
 function perfCells(r,ql){
   const ctr=div(r.clicks,r.impressions)*100, cvr=div(r.leads,r.clicks)*100, cpc=div(r.spend,r.clicks),
         cpl=div(r.spend,r.leads), cpm=div(r.spend,r.impressions)*1000, cpql=ql?div(r.spend,ql):null, qlpct=ql?div(ql,r.leads)*100:null;
+  if(!r.spend&&!r.impressions&&!r.leads) // QL-only row (no Meta spend): show the QL, rates are not meaningful
+    return [INR(0),NUM(0),NUM(0),"—","—","—","—",NUM(0),"—", ql!=null?NUM(ql):QLNA,"—","—"];
   return [INR(r.spend),NUM(r.impressions),NUM(r.clicks),PCT(ctr),PCT(cvr),INR2(cpc),INR2(cpm),NUM(r.leads),
           INR(cpl), ql!=null?NUM(ql):QLNA, cpql!=null?INR(cpql):QLNA, qlpct!=null?PCT(qlpct):QLNA];
 }
@@ -31198,7 +31200,9 @@ function renderDeep(){
       (map[seg]=map[seg]||{seg,spend:0,impressions:0,clicks:0,leads:0});
       map[seg].spend+=a.spend;map[seg].impressions+=a.impressions;map[seg].clicks+=a.clicks;map[seg].leads+=a.leads;});
     const qmap=segmentQL(dim);
-    const rows=Object.values(map).sort((a,b)=>b.spend-a.spend);
+    // Region Wise: also list regions that have QL (per the dialer report) but no Meta spend in the range (e.g. KOCO CTWA, Website, NIL), at 0 spend.
+    if(dim==="region"){Object.keys(qmap).forEach(function(k){ if(!map[k]&&qmap[k]>0) map[k]={seg:k,spend:0,impressions:0,clicks:0,leads:0}; });}
+    const rows=Object.values(map).sort((a,b)=>(b.spend-a.spend)||((qmap[b.seg]||0)-(qmap[a.seg]||0)));
     const head={region:"Region",audience:"Audience",category:"Category"}[dim];
     const id={region:"regTable",audience:"audTable",category:"catTable"}[dim];
     document.getElementById(id).innerHTML=buildTable(head,rows,r=>r.seg,r=>hasQL?(qmap[r.seg]||0):null);
