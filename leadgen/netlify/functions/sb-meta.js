@@ -45,7 +45,8 @@ exports.handler = async (event) => {
     if (!key) return json(500, { error: "SB_SOURCES_KEY is not set in Netlify" });
     if (!url) return json(500, { error: "SB_SOURCES_MCP_URL is not set in Netlify" });
     const q = event.queryStringParameters || {};
-    if (!DATE.test(q.from || "") || !DATE.test(q.to || "")) return json(400, { error: "from and to must be YYYY-MM-DD" });
+    const wantBudget = q.level === "budget";
+    if (!wantBudget && (!DATE.test(q.from || "") || !DATE.test(q.to || ""))) return json(400, { error: "from and to must be YYYY-MM-DD" });
 
     const init = await rpc(url, key, {
       jsonrpc: "2.0", id: 1, method: "initialize",
@@ -53,6 +54,29 @@ exports.handler = async (event) => {
     });
     let sid = init.sid;
     await rpc(url, key, { jsonrpc: "2.0", method: "notifications/initialized" }, sid).catch(() => {});
+
+    if (wantBudget) {
+      // Current ad-set daily budgets (Meta reports them in paise). Key = ad-set name lowercased, a-z0-9 only.
+      const bcall = await rpc(url, key, {
+        jsonrpc: "2.0", id: 3, method: "tools/call",
+        params: { name: "meta_entities", arguments: { account_id: ACCOUNT_ID, level: "adsets", status: "all", limit: 5000 } },
+      }, sid);
+      const bmsg = parseBody(bcall.text);
+      if (bmsg.error) throw new Error(bmsg.error.message || "SB Sources error");
+      const br = bmsg.result || {};
+      if (br.isError) throw new Error(((br.content && br.content[0] && br.content[0].text) || "SB Sources error").slice(0, 200));
+      const bpayload = br.structuredContent || JSON.parse(br.content[0].text);
+      const budgets = {};
+      (bpayload.items || []).forEach((x) => {
+        const name = x.name || "";
+        if (!/kohler/i.test(name) || !/leadgen/i.test(name) || /dealership|koco/i.test(name)) return;
+        const k = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const st = x.effective_status === "ACTIVE" ? "A" : x.effective_status === "CAMPAIGN_PAUSED" ? "C" : "P";
+        if (budgets[k] && budgets[k][1] === "A" && st !== "A") return; // duplicate names: prefer the active one
+        budgets[k] = [(parseInt(x.daily_budget, 10) || 0) / 100, st];
+      });
+      return json(200, { budgets });
+    }
 
     const call = await rpc(url, key, {
       jsonrpc: "2.0", id: 2, method: "tools/call",
