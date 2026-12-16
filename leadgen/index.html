@@ -266,7 +266,7 @@ tfoot td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-in
       <p class="section-title" style="margin:0 0 12px">Planned vs Achieved — LeadGen</p>
       <div class="tablewrap" id="pvaTable"></div>
     </div>
-    <div class="footn">Planned vs Achieved (LeadGen) from the planning Google Sheet — snapshot. Blank cells indicate months with no data yet. <b>December achieved is month-to-date (1–15 Dec)</b>; planned is the full-month target. QL% = QL ÷ Leads.</div>
+    <div class="footn">Planned vs Achieved (LeadGen) from the planning Google Sheet — snapshot. Blank cells indicate months with no data yet. <b>December achieved is month-to-date (1–15 Dec)</b>; planned is the full-month target. QL% = QL ÷ Leads. <b>Total</b> adds the months above (December month-to-date); CPL, CPQL and QL% are recomputed from the totals.</div>
   </div>
 
   <!-- FUNNEL ANALYSIS -->
@@ -33706,7 +33706,18 @@ function renderPvA(){
     var ac=PVA.cols.map(function(c,i){return "<td style='"+(i===0?sep:"")+"'>"+(A?pvaCell(c[1],A[i]):"")+"</td>";}).join("");
     return "<tr><td>"+mo+"</td>"+pc+ac+"</tr>";
   }).join("");
-  var el=document.getElementById("pvaTable"); if(el) el.innerHTML="<table><thead>"+h1+h2+"</thead><tbody>"+body+"</tbody></table>";
+  /* Total row: sums of the month rows above; ratios recomputed from the summed parts (never summed or averaged) */
+  function pvaTot(src){
+    var t=[0,0,0,0,0,0],n=0;
+    PVA.order.forEach(function(mo){var r=src[mo]; if(!r) return; n++; t[0]+=r[0]; t[1]+=r[1]; t[3]+=r[3];});
+    if(!n) return null;
+    t[2]=t[1]?t[0]/t[1]:null; t[4]=t[3]?t[0]/t[3]:null; t[5]=t[1]?t[3]/t[1]*100:null; return t;
+  }
+  var PT=pvaTot(PVA.planned), AT=pvaTot(PVA.achieved), ts="font-weight:700;background:#eef0f6;border-top:2px solid #1A1A2E";
+  var totRow="<tr><td style='"+ts+"'>Total</td>"
+    +PVA.cols.map(function(c,i){return "<td style='"+ts+"'>"+(PT?pvaCell(c[1],PT[i]):"")+"</td>";}).join("")
+    +PVA.cols.map(function(c,i){return "<td style='"+ts+(i===0?";"+sep:"")+"'>"+(AT?pvaCell(c[1],AT[i]):"")+"</td>";}).join("")+"</tr>";
+  var el=document.getElementById("pvaTable"); if(el) el.innerHTML="<table><thead>"+h1+h2+"</thead><tbody>"+body+totRow+"</tbody></table>";
 }
 if(document.getElementById("pvaTable")) renderPvA();
 /* ======================= REGION TREND (day-on-day for a selected region) ======================= */
