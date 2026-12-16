@@ -266,7 +266,7 @@ tfoot td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-in
       <p class="section-title" style="margin:0 0 12px">Planned vs Achieved — LeadGen</p>
       <div class="tablewrap" id="pvaTable"></div>
     </div>
-    <div class="footn">Planned vs Achieved (LeadGen) from the planning Google Sheet — snapshot. Blank cells indicate months with no data yet.</div>
+    <div class="footn">Planned vs Achieved (LeadGen) from the planning Google Sheet — snapshot. Blank cells indicate months with no data yet. <b>December achieved is month-to-date (1–15 Dec)</b>; planned is the full-month target. QL% = QL ÷ Leads.</div>
   </div>
 
   <!-- FUNNEL ANALYSIS -->
@@ -33676,7 +33676,8 @@ const PVA={
   Jul:[2237829,12715,176,3179,704,25],
   Aug:[3600000,15537,232,2533,1421,16.3],
   Sep:[4491300,14927,301,3337,1346,22.36],
-  Oct:[5425126,13362,406,4007,1354,29.99],Nov:[4451233,9260,481,2739,1625,29.58]
+  Oct:[5425126,13362,406,4007,1354,29.99],Nov:[4451233,9260,481,2739,1625,29.58],
+  Dec:[4671974,10689,437,3741,1249,35.00]
  },
  achieved:{
   Jan:[1813865,8560,212,2410,753,28.15],
@@ -33688,7 +33689,8 @@ const PVA={
   Jul:[2214013,12788,173,1636,1353,12.79],
   Aug:[3476742,14096,247,2528,1375,17.93],
   Sep:[4420985,11090,399,3667,1206,33.07],
-  Oct:[5183016,9975,520,3329,1557,33.37],Nov:[4500518,9231,488,2689,1674,29.13]
+  Oct:[5183016,9975,520,3329,1557,33.37],Nov:[4500518,9231,488,2689,1674,29.13],
+  Dec:[3007078,6826,441,1904,1579,27.89]
  }
 };
 function pvaCell(kind,v){ if(v==null||v==="")return ""; if(kind==="inr")return "₹"+Math.round(v).toLocaleString("en-IN"); if(kind==="pct")return (+v).toFixed(2)+"%"; return Math.round(v).toLocaleString("en-IN"); }
