@@ -7,7 +7,7 @@
 - Never classify a form by guesswork or by the page's token fallback when it is missing from the mapper. If a new form (new Meta ad set or a new form in the dialer report) is not in the xlsx, say so, list the form names, and ask for the mapper to be updated. Until then it shows under Others.
 - Keys are the name lowercased with everything except a-z0-9 removed (the page's `norm()`).
 - Duplicate rows with different mappings: first row wins, warn, ask for the xlsx to be fixed. Known: `190326_..._InterestAdv+_PanIndia_...` is listed twice (Adv+ in row 20, Interest in row 298); Adv+ is in use.
-- `Instagram CTWA` maps to KOCO CTWA / KOCO CTWA / KOCO CTWA.
+- `Instagram CTWA` and `WhatsApp CTWA` map to KOCO CTWA / KOCO CTWA / KOCO CTWA.
 - When the mapper changes the class of a form that already has QL, the precomputed tables must be shifted too: `QL_BY_DAY` (per day: region, audience, category, ra) and the `QL_BY_MONTH` entry for Nov. Nov-Dec can be rebuilt from `QL_BY_FORM_DAY` (QL per form per day) and must reproduce the stored tables exactly. Earlier months cannot be re-split (no per-form data in the page).
 
 ## How the LeadGen dashboard gets its numbers
