@@ -1,0 +1,5 @@
+# Netlify local state and any env file. Tokens and keys live only in environment variables.
+.netlify/
+.env
+.env.*
+*.env
